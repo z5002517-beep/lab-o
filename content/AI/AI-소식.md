@@ -5,4 +5,6 @@ tags: [AI]
 
 # AI 소식
 
-수업과 연구에 쓸 만한 AI 도구와 사례 소식을 전합니다.
+AI를 활용한 수업과 연구 사례를 스레드에서 매일 전합니다. 아침에는 AI 수업 사례, 저녁에는 AI 연구 사례를 골라 소개합니다.
+
+- 스레드: [@5viewfinder](https://www.threads.net/@5viewfinder)
