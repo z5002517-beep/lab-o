@@ -8,7 +8,7 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Dr. 오종문 (Jongmoon Oh)",
+    pageTitle: "Lab-O | Dr. Jongmoon Oh(오종문)",
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
