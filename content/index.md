@@ -1,5 +1,5 @@
 ---
-title: Lab-O
+title: Dr. 오종문 (Jongmoon Oh)
 ---
 
 # 국제관계 연구와 AI 활용 기록
