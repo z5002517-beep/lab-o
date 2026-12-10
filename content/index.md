@@ -13,5 +13,6 @@ title: Lab-O | Dr. Jongmoon Oh(오종문)
 - [[강의/index|강의]] — 국제관계분석, 외교정책, 정치학입문, 지역양적연구
 - [[AI/index|AI]] — AI 활용 경험, GitHub, AI 소식
 - [[학생보고서/index|학생 보고서]] — 수업에서 학생들이 작성한 보고서
+- [[이력-경력|이력·경력]] — 직함, 학력, 대표 성과
 - [[책/index|책]] — 저서와 책 소개
 - [[en/index|English]] — Research and teaching in English
