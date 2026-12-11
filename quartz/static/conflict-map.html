@@ -5,7 +5,7 @@
 <style>body{font-family:sans-serif;margin:12px;color:#222;} h1{font-size:1.2rem;}</style>
 </head><body>
 <h1>분쟁과 교역: 최근 10년 (2017–2026)</h1>
-<p>연도를 움직이고 국가를 클릭하면 상세 정보가 표시됩니다. 색은 COW 강도(2 무력 위협, 3 무력 시위, 4 무력 사용, 5 전쟁), 선 굵기는 교역량입니다.</p>
+<p>연도를 움직이고, 나라별 색 점이나 이름표에 마우스를 올리면 나라 이름이, 클릭하면 오른쪽에 상세 정보가 표시됩니다. 색은 COW 강도(2 무력 위협, 3 무력 시위, 4 무력 사용, 5 전쟁), 선 굵기는 교역량입니다.</p>
 <div id="ct-wrap" style="max-width:980px;margin:1rem 0;">
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
     <strong id="ct-year" style="font-size:1.5rem;min-width:76px;">2017</strong>
@@ -82,24 +82,72 @@
         var mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2-Math.hypot(p2[0]-p1[0],p2[1]-p1[1])*0.22;
         return "M"+p1[0]+","+p1[1]+" Q"+mx+","+my+" "+p2[0]+","+p2[1];
       });
-    var OFF={"러시아":[0,-16],"우크라이나":[-6,22],"영국":[-24,-8],"이스라엘":[-30,14],"이란":[26,-12],"시리아":[4,-18],"예멘":[0,24],"인도":[0,26],"파키스탄":[-28,-14],"아프가니스탄":[-34,-16],"중국":[-16,-16],"한국":[30,-10],"북한":[34,8],"대만":[30,16],"필리핀":[26,20],"캄보디아":[-30,16],"태국":[24,-8],"아르메니아":[-36,-10],"아제르바이잔":[38,-14],"키르기스스탄":[-40,-18],"타지키스탄":[36,18],"미국":[0,-16],"캄보디아2":[0,0]};
+    var OFF={"러시아":[0,-34],"우크라이나":[-52,30],"영국":[-46,-26],"이스라엘":[-58,34],"이란":[52,-30],"시리아":[-6,-40],"예멘":[6,42],"인도":[-6,46],"파키스탄":[-58,-34],"아프가니스탄":[-66,-40],"중국":[-34,-38],"한국":[58,-30],"북한":[62,14],"대만":[58,38],"필리핀":[52,44],"캄보디아":[-58,40],"태국":[46,-34],"아르메니아":[-70,-30],"아제르바이잔":[72,-34],"키르기스스탄":[-72,-42],"타지키스탄":[66,36],"미국":[0,-34]};
+    var PAL={"러시아":"#7d3c98","우크라이나":"#2471a3","영국":"#b03a2e","이스라엘":"#ca6f1e","이란":"#229954","시리아":"#884ea0","예멘":"#a93226","인도":"#d35400","파키스탄":"#148f77","아프가니스탄":"#7e5109","중국":"#c0392b","한국":"#1a5276","북한":"#616a6b","대만":"#2874a6","필리핀":"#b7950b","캄보디아":"#6c3483","태국":"#117a65","아르메니아":"#935116","아제르바이잔":"#1f618d","키르기스스탄":"#922b21","타지키스탄":"#196f3d","미국":"#2e4053"};
     var names={}; yr.forEach(function(d){names[d.a]=1;names[d.b]=1;});
-    var pts=Object.keys(names).map(function(n){return {n:n,p:projection(coords[n])};});
+    var pts=Object.keys(names).map(function(n){var q=projection(coords[n]),o=OFF[n]||[0,-34];
+      return {n:n,p:q,w:n.length*15+16,h:23,lx:q[0]+o[0],ly:q[1]+o[1]};});
+    // 이름표끼리 겹치지 않도록 밀어내는 배치 (나라 위치에서 떨어져 떠 있어도 연결선으로 구분)
+    function clampLabel(d){d.lx=Math.max(d.w/2+2,Math.min(958-d.w/2,d.lx));d.ly=Math.max(13,Math.min(487,d.ly));}
+    pts.forEach(clampLabel);
+    for(var iter=0;iter<2000;iter++){
+      for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){
+        var A=pts[i],B=pts[j],dx=B.lx-A.lx,dy=B.ly-A.ly;
+        var ox=(A.w+B.w)/2+5-Math.abs(dx),oy=(A.h+B.h)/2+5-Math.abs(dy);
+        if(ox>0&&oy>0){
+          if(ox<oy){var sx=(dx>=0?1:-1)*ox/2;A.lx-=sx;B.lx+=sx;}
+          else{var sy=(dy>=0?1:-1)*oy/2;A.ly-=sy;B.ly+=sy;}
+          clampLabel(A);clampLabel(B);
+        }
+      }
+      // 다른 나라의 색 점 위에 이름표가 덮이지 않게
+      if(iter<300)pts.forEach(function(d){pts.forEach(function(o){if(d===o)return;
+        if(Math.abs(o.p[0]-d.lx)<d.w/2+9&&Math.abs(o.p[1]-d.ly)<d.h/2+9){
+          d.ly+=(d.ly>=o.p[1]?1:-1)*((d.h/2+9)-Math.abs(o.p[1]-d.ly));clampLabel(d);}
+      });});
+    }
+    var tip=document.getElementById("ct-tip");
+    if(!tip){tip=document.createElement("div");tip.id="ct-tip";
+      tip.style.cssText="position:fixed;pointer-events:none;background:#1a2733;color:#fff;padding:4px 10px;border-radius:12px;font-size:14px;font-weight:bold;display:none;z-index:99;";
+      document.body.appendChild(tip);}
     var g=dots.selectAll("g").data(pts,function(d){return d.n;});
     g.exit().remove();
     var enter=g.enter().append("g").style("cursor","pointer")
-      .on("click",function(ev,d){selected=d.n;draw();});
-    enter.append("line").attr("stroke","#7a97ab").attr("stroke-width",1);
-    enter.append("circle").attr("r",6);
-    enter.append("text").attr("dy",-11).attr("text-anchor","middle").attr("font-size","14px").attr("font-weight","bold").attr("paint-order","stroke").attr("stroke","#ffffff").attr("stroke-width",3.5);
-    dots.selectAll("g").attr("transform",function(d){return "translate("+d.p[0]+","+d.p[1]+")";})
-      .select("circle").attr("fill",function(d){return d.n===selected?"#c0392b":"#1a5276";});
-    dots.selectAll("g").select("text").text(function(d){return d.n;}).attr("fill","#1a5276")
-      .attr("transform",function(d){var o=OFF[d.n]||[0,-11];return "translate("+o[0]+","+(o[1]+11)+")";});
-    dots.selectAll("g").select("line")
-      .attr("x1",0).attr("y1",0)
-      .attr("x2",function(d){var o=OFF[d.n]||[0,-11];return o[0];})
-      .attr("y2",function(d){var o=OFF[d.n]||[0,-11];return o[1]+6;});
+      .on("click",function(ev,d){selected=d.n;tip.style.display="none";draw();
+        document.getElementById("ct-panel").scrollIntoView({behavior:"smooth",block:"nearest"});})
+      .on("mouseenter",function(ev,d){this.parentNode.appendChild(this);
+        d3.select(this).select(".ct-dot").attr("r",10);
+        d3.select(this).select("rect").attr("stroke-width",3.5);
+        tip.textContent=d.n+" — 클릭하면 오른쪽에 현황 표시";tip.style.display="block";})
+      .on("mousemove",function(ev){tip.style.left=(ev.clientX+14)+"px";tip.style.top=(ev.clientY+14)+"px";})
+      .on("mouseleave",function(ev,d){d3.select(this).select(".ct-dot").attr("r",d.n===selected?9:7);
+        d3.select(this).select("rect").attr("stroke-width",d.n===selected?3:2);
+        tip.style.display="none";});
+    enter.append("line").attr("stroke-width",1.6).attr("stroke-opacity",0.75);
+    enter.append("rect").attr("rx",11).attr("fill","#ffffff").attr("fill-opacity",0.94);
+    enter.append("text").attr("text-anchor","middle").attr("dominant-baseline","central")
+      .attr("font-size","14px").attr("font-weight","bold").attr("fill","#1a2733").style("pointer-events","none");
+    enter.append("circle").attr("class","ct-dot").attr("stroke","#ffffff").attr("stroke-width",2);
+    enter.append("circle").attr("r",17).attr("fill","transparent");
+    enter.append("title");
+    var all=dots.selectAll("g");
+    all.select("line").attr("x1",function(d){return d.p[0];}).attr("y1",function(d){return d.p[1];})
+      .attr("x2",function(d){return d.lx;}).attr("y2",function(d){return d.ly;})
+      .attr("stroke",function(d){return PAL[d.n]||"#1a5276";});
+    all.select("rect").attr("x",function(d){return d.lx-d.w/2;}).attr("y",function(d){return d.ly-d.h/2;})
+      .attr("width",function(d){return d.w;}).attr("height",function(d){return d.h;})
+      .attr("stroke",function(d){return PAL[d.n]||"#1a5276";})
+      .attr("stroke-width",function(d){return d.n===selected?3:2;})
+      .attr("fill",function(d){return d.n===selected?"#fef9e7":"#ffffff";});
+    all.select("text").attr("x",function(d){return d.lx;}).attr("y",function(d){return d.ly+1;})
+      .text(function(d){return d.n;});
+    all.select(".ct-dot").attr("cx",function(d){return d.p[0];}).attr("cy",function(d){return d.p[1];})
+      .attr("r",function(d){return d.n===selected?9:7;})
+      .attr("fill",function(d){return PAL[d.n]||"#1a5276";})
+      .attr("stroke",function(d){return d.n===selected?"#1a2733":"#ffffff";});
+    all.selectAll("circle").filter(function(){return !this.classList.contains("ct-dot");})
+      .attr("cx",function(d){return d.p[0];}).attr("cy",function(d){return d.p[1];});
+    all.select("title").text(function(d){return d.n;});
     var html="<strong>"+year+"년 분쟁·교역 목록</strong><br>";
     yr.filter(function(d){return d.kind.indexOf("참고")<0;}).forEach(function(d){
       html+="<div class='ct-row' data-a='"+d.a+"' style='cursor:pointer;padding:2px 4px;border-radius:4px;'>● <u>"+d.a+"–"+d.b+"</u> · "+(HNAME[d.hostility]||"")+" · 사망 "+(d.deaths===null?"잠정":d.deaths.toLocaleString()+"명")+" · 교역 "+fmtTrade(d.trade)+"</div>";
