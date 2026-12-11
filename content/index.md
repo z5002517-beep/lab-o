@@ -17,3 +17,5 @@ title: Lab-O | Dr. Jongmoon Oh(오종문)
 - [[이력-경력|이력·경력]] — 직함, 학력, 대표 성과
 - [[책/index|책]] — 저서와 책 소개
 - [[en/index|English]] — Research and teaching in English
+
+<!-- 자동 배포 연결 확인 2026-12-11 -->
