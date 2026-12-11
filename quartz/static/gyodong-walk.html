@@ -68,11 +68,14 @@ function quit(i){$('game').hidden=true;$('game').querySelector('iframe')?.remove
 cover()
 </script><span hidden id=trav></span><style>
 /* 배경 위 글씨 가독성: 흰 글씨 + 검정 외곽선 */
-h1,h2{color:#fff!important;-webkit-text-stroke:1.5px #000;text-shadow:2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000,0 3px 10px rgba(0,0,0,.9)}
-main p{color:#fff!important;font-weight:600;text-shadow:1.5px 1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px -1.5px 0 #000,0 2px 8px rgba(0,0,0,.95)}
-main small{text-shadow:1px 1px 0 #000,-1px 1px 0 #000,0 2px 6px #000}
-#subtitle{position:fixed;left:50%;transform:translateX(-50%);bottom:12%;z-index:40;max-width:min(620px,90%);background:rgba(5,15,13,.82);border:1px solid #ffda9788;border-radius:14px;padding:12px 18px;color:#fff;font-size:17px;line-height:1.55;text-align:center;display:none;pointer-events:none;text-shadow:0 1px 3px #000}
+h1,h2{color:#fff!important;-webkit-text-stroke:0;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+main p{color:#fff!important;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+main small{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#subtitle{position:fixed;left:0;right:0;bottom:48px;z-index:40;background:rgba(5,15,13,.55);padding:7px 0;color:#fff;font-size:15px;line-height:1.4;display:none;pointer-events:none;overflow:hidden;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 #subtitle b{color:#ffda97}
+#subtitle .tick{display:inline-block;padding-left:100%;white-space:nowrap;animation:tickmove linear 1;will-change:transform}
+@keyframes tickmove{to{transform:translateX(-100%)}}
+#stampbar{display:none;position:fixed;top:78px;right:5%;z-index:30;align-items:center;background:rgba(12,25,25,.57);border:1px solid rgba(255,255,255,.4);border-radius:9px;padding:8px 12px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
 #walker{position:fixed;right:4%;bottom:7%;z-index:35;width:92px;text-align:center;display:none;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.65))}
 #walker img{width:92px;height:118px;object-fit:cover;object-position:top;border-radius:46px 46px 14px 14px;border:2px solid #ffda97aa}
 #walker span{display:block;margin-top:4px;color:#fff;font-size:12px;font-weight:700;text-shadow:1px 1px 0 #000,-1px 1px 0 #000}
@@ -80,13 +83,21 @@ main small{text-shadow:1px 1px 0 #000,-1px 1px 0 #000,0 2px 6px #000}
 #walker.walking img{animation:walksway .42s ease-in-out infinite alternate}
 @keyframes walkbob{from{transform:translateY(0)}to{transform:translateY(-11px)}}
 @keyframes walksway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
-@media(max-width:640px){#walker{width:68px;bottom:15%}#walker img{width:68px;height:90px}#subtitle{bottom:24%;font-size:15px}}
+@media(max-width:640px){#walker{width:68px;bottom:15%}#walker img{width:68px;height:90px}#subtitle{bottom:44px;font-size:14px}#stampbar{font-size:11px;padding:6px 8px;top:70px}}
 </style>
 <div id=subtitle role=status aria-live=polite></div>
 <div id=walker aria-hidden=true><img alt=""><span></span></div>
 <script>
 (function(){
 const sub=document.getElementById('subtitle'),walker=document.getElementById('walker');
+const stampbar=document.createElement('span');stampbar.id='stampbar';
+document.getElementById('sound').before(stampbar);
+function updateStampbar(){
+  const started=typeof who!=='undefined'&&!!who;
+  stampbar.style.display=started?'inline-flex':'none';
+  if(started)stampbar.textContent='도장 '+(typeof progress!=='undefined'?progress.size:0)+'/5　·　⛶ 풍경 보기　·　여권에서 장소 선택';
+  panel.querySelectorAll('div').forEach(d=>{if(/^도장 \d+\/5/.test(d.textContent.trim()))d.style.display='none';});
+}
 let lastSpoken='',subTimer=null,walkTimer=null;
 function koVoices(){try{return speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang))}catch(e){return[]}}
 if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
@@ -94,20 +105,27 @@ function speak(text,role){
   if(!text)return;
   const clean=text.replace(/\s+/g,' ').trim();if(!clean)return;
   const label=role==='soldier'?'해병대원':role==='me'?(typeof who!=='undefined'&&who?who:'여행자'):'해설';
-  sub.innerHTML='<b>'+label+'</b>　'+clean.replace(/</g,'&lt;');
+  const dur=Math.max(9,clean.length*.3);
+  sub.innerHTML='<span class=tick style="animation-duration:'+dur+'s"><b>'+label+'</b>　'+clean.replace(/</g,'&lt;')+'</span>';
   sub.style.display='block';clearTimeout(subTimer);
-  subTimer=setTimeout(()=>sub.style.display='none',Math.max(3500,clean.length*190));
+  subTimer=setTimeout(()=>sub.style.display='none',dur*1000+400);
   if(typeof on==='undefined'||!on||!('speechSynthesis' in window))return;
   if(clean===lastSpoken&&speechSynthesis.speaking)return;
   lastSpoken=clean;speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(clean);u.lang='ko-KR';
   const vs=koVoices();
-  if(role==='soldier'){u.pitch=.62;u.rate=.94;if(vs.length>1)u.voice=vs[vs.length-1];}
-  else if(role==='me'){
-    const female=(typeof avatar!=='undefined'&&avatar===8);
-    u.pitch=female?1.35:.78;u.rate=female?1.04:.96;
-    if(vs.length>1)u.voice=female?vs[0]:vs[vs.length-1];
-  }else{u.pitch=1;u.rate=.98;if(vs.length)u.voice=vs[0];}
+  const maleVoice=vs.find(v=>/injoon|male|남성/i.test(v.name))||vs.find(v=>!/sunhi|heami|female|여성|google/i.test(v.name))||null;
+  const femaleVoice=vs.find(v=>/sunhi|heami|female|여성/i.test(v.name))||vs.find(v=>/google/i.test(v.name))||null;
+  const femaleReply=(role==='me'&&typeof avatar!=='undefined'&&avatar===8);
+  if(femaleReply){
+    if(femaleVoice)u.voice=femaleVoice;
+    u.pitch=femaleVoice?1.05:1.3;u.rate=1.0;
+  }else{
+    /* 해설·군인·남자 캐릭터 응답은 모두 남자 음성 */
+    if(maleVoice)u.voice=maleVoice;else if(vs.length)u.voice=vs[0];
+    u.pitch=role==='soldier'?.68:.82;u.rate=role==='soldier'?.94:.97;
+    if(!maleVoice)u.pitch*=.78; /* 여성 음성만 있는 기기에서는 낮춰서 남성처럼 */
+  }
   speechSynthesis.speak(u);
 }
 function stopSpeak(){if('speechSynthesis' in window)speechSynthesis.cancel();lastSpoken='';}
@@ -128,7 +146,7 @@ function walkFor(ms){
 /* 장소 도착 시 해설 음성 (검문소 대사는 아래에서 따로) */
 const _renderScene=renderScene;
 renderScene=function(i,l,html,x){
-  _renderScene(i,l,html,x);updateWalker();
+  _renderScene(i,l,html,x);updateWalker();updateStampbar();
   if(typeof who!=='undefined'&&who&&![1,2].includes(i)){
     const t=panelText();if(t)setTimeout(()=>speak(t,'narrator'),350);
   }
@@ -149,7 +167,7 @@ const _check=check;check=function(){speak('네, 여기 있습니다.','me');
     setTimeout(()=>speak((typeof who!=='undefined'?who:'')+'님, 확인됐습니다. 출입증은 차 앞에 놓고 나가실 때 반납해 주세요. 안전운전 하십시오.','soldier'),3200);
   },typeof on!=='undefined'&&on?1300:60);};
 /* 걷기: 시장 이동·장소 방문·3D 산책에서 캐릭터가 걷는다 */
-const _market=market;market=function(n){_market(n);walkFor(2800);};
+const _market=market;market=function(n){_market(n);walkFor(2800);updateStampbar();};
 const _visit=visit;visit=function(i,done){_visit(i,done);if(!done)walkFor(2400);};
 const _pick=pick;pick=function(v){_pick(v);updateWalker();};
 if(typeof walk==='function'){const _walk=walk;walk=function(){_walk();walkFor(60000);};}
@@ -161,7 +179,7 @@ document.addEventListener('keydown',e=>{
 document.getElementById('sound').addEventListener('click',()=>{
   setTimeout(()=>{if(typeof on!=='undefined'&&!on)stopSpeak();},50);
 });
-updateWalker();
+updateWalker();updateStampbar();
 })();
 </script>
 </html>
