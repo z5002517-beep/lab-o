@@ -19,3 +19,4 @@ title: Lab-O | Dr. Jongmoon Oh(오종문)
 - [[en/index|English]] — Research and teaching in English
 
 <!-- 자동 배포 연결 확인 2026-12-11 -->
+<!-- 자동 배포 재확인 -->
