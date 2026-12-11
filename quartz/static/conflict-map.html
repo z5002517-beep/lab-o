@@ -132,4 +132,14 @@
   });
 })();
 </script>
+<script>
+if(location.search.indexOf("embed")>=0){
+  document.querySelector("h1").style.display="none";
+  document.querySelector("p").style.display="none";
+  document.getElementById("ct-panel").style.display="none";
+  document.getElementById("ct-table").style.display="none";
+  document.body.style.margin="4px";
+  window.addEventListener("load",function(){setTimeout(function(){document.getElementById("ct-play").click();},600);});
+}
+</script>
 </body></html>
