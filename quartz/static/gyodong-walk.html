@@ -37,7 +37,7 @@ function check(){tone(890,.16);panel.innerHTML='<small>해병대원</small><p>�
 function bridge(){issued=true;renderScene(3,'교동대교',sceneText('04　 /　 교동도 진입','바다 위의 도로','출입증을 대시보드에 올렸다. 다리 양옆으로 물길이 열리고, 멀리 섬이 보인다.',next('시장 입구로 이동','market(0)'))+bar(5),55);timer=setTimeout(()=>{if(!modal.open&&!mode&&place===3)market(0)},5000)}
 const names=['교동제비집','시계방','옛 다방','연백떡집','망향대'],tags=['제비','시계','다방','연백','망향'],picsAt=[10,4,5,6,7]
 function steps(){tone(135,.17,.13,50);setTimeout(()=>tone(165,.18,.1,60),340)}
-function market(n=stopIndex){stopIndex=n;steps();renderScene(n?11:0,'대룡시장',sceneText('05　 /　 '+(n?'시장 안길':'시장 입구'),n?'시계 소리를 따라':'화창한 골목',n?'처마 밑에서 초침 소리가 난다. 맞은편 연백떡집에는 찹쌀떡과 인절미가 나란히 놓여 있다.':'“'+who+'님, 어서 오세요.” 황해도 연백에서 피란 온 사람들이 고향의 연백장을 본떠 만든 시장이다.',(n?[1,3]:[0,2]).map(i=>btn((progress.has(i)?'✓ ':'')+names[i]+' 들어가기','visit('+i+')','main')).join('')+btn(n?'← 입구로':'안길로 걷기 →','market('+(1-n)+')')+btn('3D 자유 산책','walk()')+btn('차로 망향대 가기','visit(4)'))+'<div style="margin-top:12px;font-size:13px">도장 '+progress.size+'/5　·　⛶ 풍경 보기　·　여권에서 장소 선택</div>',n?68:30)}
+function market(n=stopIndex){stopIndex=n;steps();renderScene(n?11:0,'대룡시장',sceneText('05　 /　 '+(n?'시장 안길':'시장 입구'),n?'시계 소리를 따라':'화창한 골목',n?'처마 밑에서 초침 소리가 난다. 맞은편 연백떡집에는 찹쌀떡과 인절미가 나란히 놓여 있다.':'“'+who+'님, 어서 오세요.” 황해도 연백에서 피란 온 사람들이 고향의 연백장을 본떠 만든 시장이다.',(n?[1,3]:[0,2]).map(i=>btn((progress.has(i)?'✓ ':'')+names[i]+' 들어가기','visit('+i+')','main')).join('')+btn(n?'← 입구로':'안길로 걷기 →','market('+(1-n)+')')+btn('3D 자유 산책','walk()')+btn('차로 망향대 가기','visit(4)'))+(n?'':'<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><a target=_blank rel=noreferrer style="display:inline-block;padding:7px 12px;border:1px solid #ffffff55;border-radius:30px;color:#ffe9c4;text-decoration:none;font-size:13px" href="https://m.blog.naver.com/jmbrt/224458771770">네이버 블로그 · 대룡시장 골목 먹거리 ↗</a></div>')+'<div style="margin-top:12px;font-size:13px">도장 '+progress.size+'/5　·　⛶ 풍경 보기　·　여권에서 장소 선택</div>',n?68:30)}
 const rooms=[
 ['천장에 매달린 제비 아래로 섬 지도가 펼쳐진다. 시장으로 가기 전에 물길부터 짚어 본다.','지도에서 연백 찾기','물길 남쪽은 교동도, 북쪽은 황해도 연백이다. 시장 처마에 둥지를 튼 제비를 만나면 조금 떨어져서 바라보자.'],
 ['“태엽 한번 감아 보실래요?” 나무 상자 안에서 황동 추가 빛난다.','태엽 감기','딸깍. 초침이 한 칸 앞으로 간다. 벽을 채운 시계들이 저마다 다른 박자로 똑딱인다.'],
@@ -53,10 +53,10 @@ const photoLinks=[
 '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button onclick="openGallery(7)">📷 사진 보기</button></div>',
 '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button onclick="openGallery(6)">📷 사진 보기</button><a target=_blank rel=noreferrer style="display:inline-block;padding:7px 12px;border:1px solid #ffffff55;border-radius:30px;color:#ffe9c4;text-decoration:none;font-size:13px" href="https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=38cfcb1b-a8bf-41f4-9374-22c5bcc44730">한국관광공사 교동도 안내 ↗</a></div>',
 '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button onclick="openGallery(5)">📷 사진 보기</button></div>',
-'<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button onclick="openGallery(23)">📷 사진 보기</button><a target=_blank rel=noreferrer style="display:inline-block;padding:7px 12px;border:1px solid #ffffff55;border-radius:30px;color:#ffe9c4;text-decoration:none;font-size:13px" href="http://www.incheonin.com/news/articleView.html?idxno=121062">인천in · 망향대 이산가족의 날 ↗</a><a target=_blank rel=noreferrer style="display:inline-block;padding:7px 12px;border:1px solid #ffffff55;border-radius:30px;color:#ffe9c4;text-decoration:none;font-size:13px" href="https://naver.me/F93f8tLp">강화군청 망향대 안내 ↗</a> <a target=_blank rel=noreferrer style="display:inline-block;padding:7px 12px;border:1px solid #ffffff55;border-radius:30px;color:#ffe9c4;text-decoration:none;font-size:13px" href="https://itour.incheon.go.kr/thmtour/rcmdtour/detail.do?cotId=ITA21121017382163662">인천투어 망향대 안내 ↗</a></div>'];
+'<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button onclick="openGallery(23)">📷 사진 보기</button><a target=_blank rel=noreferrer style="display:inline-block;padding:7px 12px;border:1px solid #ffffff55;border-radius:30px;color:#ffe9c4;text-decoration:none;font-size:13px" href="http://www.incheonin.com/news/articleView.html?idxno=121062">인천in · 망향대 이산가족의 날 ↗</a><a target=_blank rel=noreferrer style="display:inline-block;padding:7px 12px;border:1px solid #ffffff55;border-radius:30px;color:#ffe9c4;text-decoration:none;font-size:13px" href="https://v.daum.net/v/20260622110904024">다음 CBS · 평화·통일 기도의 집 ↗</a><a target=_blank rel=noreferrer style="display:inline-block;padding:7px 12px;border:1px solid #ffffff55;border-radius:30px;color:#ffe9c4;text-decoration:none;font-size:13px" href="http://www.incheonin.com/news/articleView.html?idxno=119663">인천in · 교동도 철책 통문 개방 토론회 ↗</a></div>'];
 function visit(i,done=false){modal.close();if(!done){if(i===4)steps();else{tone(1420,.55,.05);setTimeout(()=>tone(2020,.6,.04),110)}}let r=rooms[i];renderScene(picsAt[i],names[i],sceneText(done?'여행 도장　 /　 '+progress.size+' OF 5':i===4?'06　 /　 지석리':'대룡시장 일대　 /　 '+(i+1),names[i],done?(i===3?parcel+' ':'')+r[2]:(i===4&&parcel?'연백떡집에서 사 온 '+rice+' 봉투가 바스락거린다. ': '')+r[0],(done?(progress.size===5?next('기념엽서 보기','finish()'):btn('다음 장소 →','visit(names.findIndex((v,k)=>!progress.has(k)))','main')):btn(r[1],i===3?'story()':'stamp('+i+')','main'))+btn('시장으로','market()')+(i===4&&progress.size<5?btn('귀가하기','finish()'):''))+photoLinks[i]+(done?'<br>'+stamps():''),[50,67,50,43,55][i])}
 function stamp(i){progress.add(i);visit(i,true);tone([1600,920,1200,220,520][i],.65);setTimeout(()=>tone(i===1?1280:780,.45),160)}
-function finish(){renderScene(7,'교동도 여행 여권',sceneText('GYODONG　 /　 '+progress.size+' OF 5',who+'님의 낮 산책','오늘의 산책을 엽서 한 장에 담았습니다.',btn('엽서 저장','save()','main')+btn('더 둘러보기','market()')+btn('출입증 반납하러 가기','back()'))+'<br>'+stamps())}
+function finish(){renderScene(7,'교동도 여행 여권',sceneText('GYODONG　 /　 '+progress.size+' OF 5',who+'님의 낮 산책','오늘의 산책을 엽서 한 장에 담았습니다. 엽서 배경 사진을 골라 저장할 수 있습니다.',btn('엽서 저장','save()','main')+btn('더 둘러보기','market()')+btn('출입증 반납하러 가기','back()'))+'<br>'+stamps())}
 function back(){renderScene(2,'강화도 방면 · 귀가','<small>07　 /　 교동대교 검문소</small><h2>섬을 나서며</h2>'+card(true)+next('출입증 반납','end()'),64)}
 function end(){issued=false;renderScene(7,'산책 완료',sceneText('출입증 반납 완료','잘 다녀왔습니다','“'+who+'님, 조심히 돌아가세요.”',btn('엽서 저장','save()','main')+btn('처음부터','location.reload()')))}
 async function save(){let c=document.createElement('canvas');c.width=1200;c.height=1060;let g=c.getContext('2d'),im=new Image();im.src=pics[7];await im.decode();g.fillStyle='#fff1d7';g.fillRect(0,0,1200,1060);g.drawImage(im,30,30,1140,710);im.src=pics[avatar];await im.decode();g.drawImage(im,154,0,450,450,54,783,122,122);g.fillStyle='#273d35';g.font='bold 48px serif';g.fillText($('trav').textContent+'의 교동도 산책',206,840,940);g.font='26px sans-serif';g.fillText('대룡시장과 망향대   /   '+new Date().toLocaleDateString('ko-KR')+'   /   AI 재구성',206,891);g.fillStyle='#a53b29';g.font='bold 32px sans-serif';g.fillText([...progress].map(i=>'✓ '+names[i]+(i===3?' · '+rice:'')).join('    '),54,997,1100);let a=document.createElement('a');a.download='교동도_산책.png';a.href=c.toDataURL();a.click()}
@@ -68,6 +68,7 @@ $('info').onclick=()=>popup(`<h2>교동도 산책</h2><p>피클의 개성 코스
 <a target=_blank rel=noreferrer href="https://www.ganghwa.go.kr/open_content/dong/tour/tourInfoDetail.do?dong=gdm&pgno=1&tour_seq=275">강화군 · 교동 대룡시장</a>
 <a target=_blank rel=noreferrer href="https://pdf.dema.mil.kr/pdf/pdfData/2026/20260529/B202605291201.pdf">국방일보 · 교동도 대룡시장, 분단이 빚어낸 골목</a>
 <a target=_blank rel=noreferrer href="https://itour.incheon.go.kr/thmtour/rcmdtour/detail.do?cotId=ITA21121017382163662">인천투어 · 교동도 망향대</a>
+<a target=_blank rel=noreferrer href="https://naver.me/F93f8tLp">강화군청 · 망향대 안내</a>
 <p>3D 자유 산책은 첨부 원본을 바탕으로 동선을 축약한 모형입니다. 방향 버튼을 누르고 있으면 그 방향으로 걷고, 가운데를 드래그하면 둘러봅니다. WASD·방향키도 됩니다.</p>`)
 function walk(){let g=$('game');if(!document.createElement('canvas').getContext('webgl2'))return popup('이 기기는 3D를 지원하지 않습니다. 시장 입구와 안길 버튼으로 계속 걸을 수 있습니다.');g.hidden=false;let f=document.createElement('iframe');f.title='3D 시장 산책';f.srcdoc=world.replace('__AVATAR_GENDER__',avatar===8?'f':'m');g.prepend(f);f.focus()}
 function quit(i){$('game').hidden=true;$('game').querySelector('iframe')?.remove();if(i!==undefined)visit(i)}
@@ -321,6 +322,101 @@ body.look #sideNav{display:none}
  /* 망향대 장면 배경도 실제 사진으로 (전망/비석 번갈아) */
  if(typeof visit==='function'){const _v=visit;visit=function(i,done){_v(i,done);
    if(i===4)setBg(done?'user20':'user19');};}
+})();
+</script>
+
+<style>
+#pcPick{margin-top:14px}
+#pcPick .pcLabel{font-size:14px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#pcThumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:thin;max-width:100%}
+#pcThumbs img{width:72px;height:54px;object-fit:cover;border-radius:7px;cursor:pointer;flex:none;background:rgba(0,0,0,.4);opacity:.6}
+#pcThumbs img.sel{outline:3px solid #ffda97;opacity:1}
+#pcCap{font-size:13px;margin-top:4px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+</style>
+<script>
+(function(){
+  /* 엽서 배경: 기본값은 옛날조청 골목(user10, PHOTOS[14]). 사용자 촬영 사진(PHOTOS[5..24]) 중 선택 가능 */
+  const USER_START=5;
+  let sel=14;
+  const cache=new Map();
+  const load=k=>{
+    if(cache.has(k))return cache.get(k);
+    const pr=fetch(PHOTOS[k].src).then(r=>r.text()).then(t=>'data:image/jpeg;base64,'+t.trim());
+    cache.set(k,pr);return pr;
+  };
+  const setBg=k=>load(k).then(u=>{
+    if(typeof place!=='undefined'&&place===7)sc.style.backgroundImage='url('+u+')';
+  }).catch(()=>{});
+  const pickerHTML=()=>{
+    let thumbs='';
+    for(let k=USER_START;k<PHOTOS.length;k++){
+      const cap=PHOTOS[k].cap.replace(/"/g,'&quot;');thumbs+='<img class="pcThumb'+(k===sel?' sel':'')+'" data-k="'+k+'" alt="'+cap+'" title="'+cap+'">';
+    }
+    return '<div id=pcPick><div class=pcLabel>엽서 배경 사진 고르기</div>'
+      +'<div id=pcThumbs>'+thumbs+'</div>'
+      +'<div id=pcCap>'+PHOTOS[sel].cap+' · 촬영: 오종문</div></div>';
+  };
+  const initPicker=()=>{
+    const box=document.getElementById('pcThumbs');if(!box)return;
+    const mark=()=>box.querySelectorAll('.pcThumb').forEach(t=>{
+      const on=+t.dataset.k===sel;
+      t.classList.toggle('sel',on);
+      if(on)t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    });
+    box.querySelectorAll('.pcThumb').forEach(t=>{
+      t.onclick=()=>{
+        sel=+t.dataset.k;mark();setBg(sel);
+        const cap=document.getElementById('pcCap');
+        if(cap)cap.textContent=PHOTOS[sel].cap+' · 촬영: 오종문';
+      };
+    });
+    mark();setBg(sel);
+    /* 선택 사진 먼저, 나머지는 차례로 썸네일 로딩 */
+    const order=[sel];
+    for(let k=USER_START;k<PHOTOS.length;k++)if(k!==sel)order.push(k);
+    order.forEach((k,j)=>setTimeout(()=>load(k).then(u=>{
+      const t=box.querySelector('.pcThumb[data-k="'+k+'"]');if(t)t.src=u;
+    }).catch(()=>{}),j*100));
+  };
+  const _finish=finish;
+  finish=function(){
+    renderScene(7,'교동도 여행 여권',
+      sceneText('GYODONG　 /　 '+progress.size+' OF 5',who+'님의 낮 산책',
+        '오늘의 산책을 엽서 한 장에 담았습니다. 엽서 배경 사진을 골라 저장할 수 있습니다.',
+        btn('엽서 저장','save()','main')+btn('더 둘러보기','market()')+btn('출입증 반납하러 가기','back()'))
+      +pickerHTML()+'<br>'+stamps());
+    initPicker();
+  };
+  const _end=end;
+  end=function(){
+    issued=false;
+    renderScene(7,'산책 완료',
+      sceneText('출입증 반납 완료','잘 다녀왔습니다','“'+who+'님, 조심히 돌아가세요.” 엽서 배경 사진을 골라 저장할 수 있습니다.',
+        btn('엽서 저장','save()','main')+btn('처음부터','location.reload()'))
+      +pickerHTML());
+    initPicker();
+  };
+  save=async function(){
+    const c=document.createElement('canvas');c.width=1200;c.height=1060;
+    const g=c.getContext('2d'),im=new Image();
+    let src;
+    try{src=await load(sel);}catch(e){src=pics[7];}
+    im.src=src;await im.decode();
+    g.fillStyle='#fff1d7';g.fillRect(0,0,1200,1060);
+    /* 선택 사진을 엽서 영역(1140x710)에 가운데 기준으로 꽉 차게 자르기 */
+    const scale=Math.max(1140/im.naturalWidth,710/im.naturalHeight);
+    const sw=1140/scale,sh=710/scale;
+    g.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,30,30,1140,710);
+    im.src=pics[avatar];await im.decode();
+    g.drawImage(im,154,0,450,450,54,783,122,122);
+    g.fillStyle='#273d35';g.font='bold 48px serif';
+    g.fillText(document.getElementById('trav').textContent+'의 교동도 산책',206,840,940);
+    g.font='26px sans-serif';
+    g.fillText('대룡시장과 망향대   /   '+new Date().toLocaleDateString('ko-KR')+'   /   사진: 오종문',206,891);
+    g.fillStyle='#a53b29';g.font='bold 32px sans-serif';
+    g.fillText([...progress].map(i=>'✓ '+names[i]+(i===3?' · '+rice:'')).join('    '),54,997,1100);
+    const a=document.createElement('a');a.download='교동도_산책.png';a.href=c.toDataURL();a.click();
+  };
 })();
 </script>
 </html>
